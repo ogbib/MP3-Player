@@ -1,0 +1,15 @@
+[Unit]
+Description=Pocket Player OLED display
+After=pocket-player.service
+Requires=pocket-player.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pocket-player
+Environment=OLED_DRIVER=ssd1306
+Environment=OLED_ADDRESS=0x3c
+ExecStart=%h/pocket-player/.venv/bin/python oled_display.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

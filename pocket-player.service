@@ -1,0 +1,12 @@
+[Unit]
+Description=Pocket Player web controller
+
+[Service]
+Type=simple
+WorkingDirectory=%h/pocket-player
+Environment=MUSIC_DIR=%h/Music
+ExecStart=%h/pocket-player/.venv/bin/gunicorn --workers 1 --threads 4 --bind 0.0.0.0:5000 app:app
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
